@@ -1,0 +1,239 @@
+FINAL FULL-STACK WEBSITE GENERATION PROMPT
+
+Project Title: Smart Health & Fitness Portal (Dark Theme Full-Stack Web App)
+
+Prompt:
+
+Build a modern full-stack health and fitness website named “Smart Health Portal”, combining patient health record management with daily health, fitness, and diet features.
+Use the following stack and requirements:
+
+⚙️ Tech Stack
+
+Frontend: HTML5, CSS3, Bootstrap 5 (Dark Theme), JavaScript (ES6)
+
+Backend: Node.js + Express.js
+
+Database: SQLite or MySQL
+
+AI/External APIs: Free health/news APIs, YouTube embeds, optional OpenAI API for chatbot
+
+Optional Hosting: Works on Replit / Vercel / Render
+
+🌐 Website Structure
+
+Navbar (fixed, dark theme):
+
+Left: Website Name → Smart Health Portal
+
+Right: Menu → Home, Awareness, Yoga, Gym, Calculators, Diet Bot, About, Contact, Account
+
+Optional Account dropdown (Login / Profile / Logout)
+
+Hero Section (switching cards):
+
+Title + Animated cards highlighting what the app offers (Health Records, Awareness, Fitness, Diet, Yoga, etc.)
+
+Feature Cards Section:
+
+6 cards briefly describing each section (Health Records, Awareness, Yoga, Gym, Calculators, Diet Bot, etc.)
+
+Footer:
+
+Copyright © Vaibhav Wani | Zeal College of Engineering and Research, Pune
+
+Contact info + quick links
+
+💊 1. Health Awareness Section
+
+Auto-updating health tips or awareness posts using a free Health or News API (e.g., newsdata.io or disease.sh).
+
+Display in cards or carousel (daily changing).
+
+Example API: https://newsdata.io/api/1/news?category=health&language=en
+
+Each card: Headline + Short summary + “Read More” link.
+
+🧘 2. Yoga Section
+
+Grid of cards: Each card = Yoga posture.
+
+Elements:
+
+Yoga Name
+
+Small looping video/gif (yoga model)
+
+Short description (what it does, benefits)
+
+YouTube button → links to full tutorial
+
+Example cards: Surya Namaskar, Anulom Vilom, Tree Pose, Cobra Pose.
+
+Hover effects and smooth transitions.
+
+Responsive grid layout (3–4 per row).
+
+🏋️ 3. Gym/Exercise Section
+
+Similar layout to Yoga section.
+
+Exercise name, short looping video, benefits, muscles targeted.
+
+YouTube links for full workout tutorials.
+
+Example cards: Push-ups, Squats, Plank, Deadlift.
+
+Option to search or filter by muscle group or type.
+
+🧮 4. Health Calculators Section
+
+Implement multiple calculators inspired by
+https://www.calculator.net/fitness-and-health-calculator.html
+
+Include:
+
+BMI Calculator
+
+Calorie Calculator
+
+BMR Calculator
+
+Body Fat Calculator
+
+Each calculator should:
+
+Take user input (height, weight, age, gender, activity level)
+
+Calculate using JavaScript formulas
+
+Display result instantly in same card
+
+Add Bootstrap tabs or accordions to switch between calculators.
+
+🤖 5. Diet Recommendation Chatbot (AI)
+
+Simple chat UI (like ChatGPT mini bot on page)
+
+Inputs:
+
+Height
+
+Weight
+
+Age
+
+Gender
+
+Goal (Lose, Gain, Maintain)
+
+Output: Personalized daily diet plan.
+
+Use local JavaScript logic or optional API (like OpenAI or HuggingFace model) for text generation.
+
+Style: Floating chat bubble in corner with “Diet Assistant 🍎”.
+
+🩺 6. Patient Record Management (Existing System Integration)
+
+Optional login (not compulsory)
+
+Pages:
+
+Doctor Dashboard: Manage patient records, prescriptions, appointments
+
+Patient Dashboard: View records, book appointments
+
+Admin Dashboard: Manage users
+
+Store data in SQLite or JSON.
+
+Role-based view if login is used.
+
+💬 7. About Page
+
+Explain:
+
+Project purpose (awareness + fitness + medical management)
+
+Tech stack
+
+Developers (Group G49 — Vaibhav Wani, etc.)
+
+Guide: Prof. Seema V. Bhujade
+
+📞 8. Contact Page
+
+Form: Name, Email, Message → stored in database.
+
+Display social links.
+
+Optional map or contact card.
+
+🎨 Design Requirements
+
+Dark theme (black background, blue/green accents).
+
+Neon glow hover effects on buttons/cards.
+
+Smooth scroll between sections.
+
+Animated transitions (AOS or CSS animations).
+
+Fully responsive (mobile-first).
+
+🧰 Backend Functionality
+
+Use Express.js routes:
+
+/api/health (fetch health tips)
+
+/api/contact (store messages)
+
+/api/calculators (optional backend endpoints)
+
+Store data in SQLite.
+
+Use dotenv for environment variables.
+
+Use CORS, helmet, and express-validator for security.
+
+📦 File Structure
+/public
+   /css
+   /js
+   /images
+/views
+/routes
+/models
+/app.js
+/package.json
+
+✅ Expected Output
+
+A complete, deployable dark-themed full-stack health web app that includes:
+
+Health awareness updates (via API)
+
+Yoga and Gym interactive sections (with videos and descriptions)
+
+Fitness calculators (BMI, BMR, calories, body fat)
+
+Diet chatbot (AI diet plan)
+
+Optional patient management system
+
+Responsive, modern, user-friendly UI
+
+Runs fully on Node.js (Express) with frontend Bootstrap 5 and JS
+
+🧾 Credits
+
+Footer text:
+
+Developed by Group G49 — Zeal College of Engineering & Research, Pune
+Team: Wagh Bhagesh [C02348], Waghode Sakshi [C02349], Wakode Abhishek [C02350], Walhekar Soham [C02351], Wani Vaibhav [C02352]
+Guided by Prof. Seema V. Bhujade
+
+🚀 Final Note
+
+Make this website look premium — a mix of fitness portal + medical web app, all in a black-themed professional UI.
+User login should be optional, and all features (calculators, awareness, yoga, chatbot) must be accessible publicly.

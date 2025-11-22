@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Gym Workouts - Smart Health Portal{% endblock %}
+{% block content %}
+
+<section class="page-header text-center py-5">
+  <div class="container">
+    <h1 class="fw-bold glow-text mb-2" data-aos="fade-down">Gym Workouts</h1>
+    <p class="lead text-muted" data-aos="fade-up">
+      Master strength, endurance, and conditioning with these essential exercises for all fitness levels.
+    </p>
+  </div>
+</section>
+
+<section class="gym-section py-5">
+  <div class="container">
+
+    <!-- Filter Dropdowns -->
+    <div class="d-flex justify-content-end mb-4 gap-2" data-aos="fade-up">
+      <select class="form-select form-select-sm filter-select" id="muscleFilter">
+        <option value="all" selected>All Muscles</option>
+        <option value="chest">Chest</option>
+        <option value="legs">Legs</option>
+        <option value="back">Back</option>
+        <option value="core">Core</option>
+        <option value="shoulders">Shoulders</option>
+        <option value="arms">Arms</option>
+      </select>
+      <select class="form-select form-select-sm filter-select" id="levelFilter">
+        <option value="all" selected>All Levels</option>
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate">Intermediate</option>
+        <option value="Advanced">Advanced</option>
+      </select>
+    </div>
+
+    <div class="row g-4" id="workoutGrid">
+
+      {% set workouts = [
+      {'name':'Push-ups','level':'Beginner','muscle':'chest','img':'pushups.jpg','subtitle':'Upper Body
+      Strength','desc':'Builds chest, shoulders, triceps, and core using bodyweight.','benefits':['Improves
+      posture','Boosts endurance','No equipment needed'],'youtube':'https://www.youtube.com/watch?v=_l3ySVKYVJ8'},
+      {'name':'Squats','level':'Beginner','muscle':'legs','img':'squat.jpg','subtitle':'Lower Body Strength','desc':'A
+      full-leg exercise improving strength, mobility, and balance.','benefits':['Strengthens quads & glutes','Enhances
+      flexibility','Burns fat'],'youtube':'https://www.youtube.com/watch?v=aclHkVaku9U'},
+      {'name':'Deadlift','level':'Intermediate','muscle':'back','img':'deadlift.jpg','subtitle':'Posterior Chain
+      Power','desc':'Develops the back, hamstrings, glutes, and grip strength.','benefits':['Full-body
+      activation','Improves posture','Builds strength'],'youtube':'https://www.youtube.com/watch?v=op9kVnSso6Q'},
+      {'name':'Plank','level':'Beginner','muscle':'core','img':'plank.jpg','subtitle':'Core Stability','desc':'Enhances
+      endurance and stabilizes abdominal and back muscles.','benefits':['Tightens core','Improves balance','No movement
+      required'],'youtube':'https://www.youtube.com/watch?v=pSHjTRCQxIw'},
+      {'name':'Pull-ups','level':'Advanced','muscle':'back','img':'pullups.jpg','subtitle':'Upper Body
+      Strength','desc':'A compound movement for lats, biceps, and grip endurance.','benefits':['Builds back
+      width','Improves grip','Increases arm power'],'youtube':'https://www.youtube.com/watch?v=eGo4IYlbE5g'},
+      {'name':'Lunges','level':'Intermediate','muscle':'legs','img':'lunges.jpg','subtitle':'Leg
+      Development','desc':'Improves balance, stability, and leg coordination.','benefits':['Activates quads &
+      hamstrings','Corrects imbalances','Increases mobility'],'youtube':'https://www.youtube.com/watch?v=QOVaHwm-Q6U'},
+      {'name':'Bench Press','level':'Intermediate','muscle':'chest','img':'benchpress.jpg','subtitle':'Chest
+      Power','desc':'Builds pushing strength and develops upper body mass.','benefits':['Boosts upper body
+      strength','Improves muscle growth','Increases
+      endurance'],'youtube':'https://www.youtube.com/watch?v=rT7DgCr-3pg'},
+      {'name':'Shoulder
+      Press','level':'Intermediate','muscle':'shoulders','img':'shoulderpress.jpg','subtitle':'Shoulder
+      Strength','desc':'Improves shoulder power and upper body stability.','benefits':['Strengthens delts','Enhances
+      core support','Improves overhead strength'],'youtube':'https://www.youtube.com/watch?v=B-aVuyhvLHU'},
+      {'name':'Bicep Curls','level':'Beginner','muscle':'arms','img':'bicep.jpg','subtitle':'Arm
+      Isolation','desc':'Focuses on building arm size and strength.','benefits':['Tones biceps','Improves
+      grip','Increases arm endurance'],'youtube':'https://www.youtube.com/watch?v=ykJmrZ5v0Oo'},
+      {'name':'Tricep Dips','level':'Intermediate','muscle':'arms','img':'tricep.jpg','subtitle':'Arm
+      Strength','desc':'Targets triceps and helps build pushing power.','benefits':['Tones arms','Builds
+      triceps','Improves upper body strength'],'youtube':'https://www.youtube.com/watch?v=0326dy_-CzM'},
+      {'name':'Leg Press','level':'Intermediate','muscle':'legs','img':'legpress.jpg','subtitle':'Leg
+      Strength','desc':'Develops lower body strength with focus on quads and glutes.','benefits':['Increases muscle
+      endurance','Builds power','Safe for joints'],'youtube':'https://www.youtube.com/watch?v=IZxyjW7MPJQ'},
+      {'name':'Crunches','level':'Beginner','muscle':'core','img':'crunch.jpg','subtitle':'Core
+      Definition','desc':'Isolates abdominal muscles to build core tone.','benefits':['Builds abs','Improves
+      posture','Enhances stability'],'youtube':'https://www.youtube.com/watch?v=Xyd_fa5zoEU'},
+      {'name':'Lat Pulldown','level':'Intermediate','muscle':'back','img':'latpulldown.jpg','subtitle':'Back
+      Strength','desc':'Targets lat muscles to improve pulling power and posture.','benefits':['Expands back
+      width','Improves grip','Enhances strength'],'youtube':'https://www.youtube.com/watch?v=CAwf7n6Luuc'},
+      {'name':'Calf Raises','level':'Beginner','muscle':'legs','img':'calfraise.jpg','subtitle':'Lower Leg
+      Strength','desc':'Strengthens calves and improves ankle mobility.','benefits':['Builds calves','Improves
+      balance','Prevents injuries'],'youtube':'https://www.youtube.com/watch?v=YMmgqO8Jo-k'},
+      {'name':'Cable Rows','level':'Intermediate','muscle':'back','img':'cable.jpg','subtitle':'Back
+      Definition','desc':'Strengthens mid-back and improves posture.','benefits':['Enhances lats','Improves
+      form','Builds thickness'],'youtube':'https://www.youtube.com/watch?v=GZbfZ033f74'}
+      ] %}
+
+
+
+      {% for w in workouts %}
+      <div class="col-md-6 col-lg-4 workout-card" data-muscle="{{ w.muscle }}" data-level="{{ w.level }}"
+        data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+        <div class="yoga-card text-center p-3 shadow-sm rounded">
+          <div
+            class="yoga-icon mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle bg-light shadow-sm overflow-hidden"
+            style="width: 120px; height: 120px;">
+            <img src="{{ url_for('static', filename='images/' ~ w.img) }}" alt="{{ w.name }}" class="img-fluid"
+              style="width: 100%; height: 158%; object-fit: cover;">
+          </div>
+          <h4>{{ w.name }}</h4>
+          <p class="yoga-subtitle">{{ w.subtitle }}</p>
+          <p>{{ w.desc }}</p>
+          <div class="benefits text-start">
+            <h6>Benefits:</h6>
+            <ul>
+              {% for b in w.benefits %}
+              <li>{{ b }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="text-start">
+            <a href="https://www.youtube.com/results?search_query={{ w.youtube }}" target="_blank"
+              class="btn btn-primary btn-sm">
+              <i class="fab fa-youtube"></i> Watch Tutorial
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/gym_cards.css') }}">
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const muscleFilter = document.getElementById('muscleFilter');
+    const levelFilter = document.getElementById('levelFilter');
+    const cards = document.querySelectorAll('.workout-card');
+
+    function applyFilters() {
+      const muscle = muscleFilter.value;
+      const level = levelFilter.value;
+      cards.forEach(card => {
+        const matchMuscle = (muscle === 'all' || card.dataset.muscle === muscle);
+        const matchLevel = (level === 'all' || card.dataset.level === level);
+        card.style.display = (matchMuscle && matchLevel) ? 'block' : 'none';
+      });
+    }
+
+    muscleFilter.addEventListener('change', applyFilters);
+    levelFilter.addEventListener('change', applyFilters);
+  });
+</script>
+{% endblock %}

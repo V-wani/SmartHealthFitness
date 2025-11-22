@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}Diet Bot - Smart Health Portal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <!-- <div class="icon-wrapper mx-auto mb-3">
+            <i class="fas fa-robot"></i>
+        </div> -->
+        <h1 class="glow-text" data-aos="fade-down">AI Diet Assistant </h1>
+        <p class="lead" data-aos="fade-up">Get your personalized diet plan powered by AI</p>
+    </div>
+</section>
+
+
+<!-- new -->
+<section class="diet-bot-section py-5">
+    <div class="container">
+        <!-- <div class="text-center mb-5">
+            <div class="icon-wrapper mx-auto mb-3">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h2 class="glow-text fw-bold">AI Diet Assistant</h2>
+            <p class="text-muted">Get personalized meal plans based on your goals and health metrics</p>
+        </div> -->
+
+        <div class="row g-4 justify-content-center">
+            <!-- LEFT: User Input Form -->
+            <div class="col-lg-5">
+                <div class="diet-bot-card">
+                    <h4 class="fw-bold mb-3">Your Information</h4>
+                    <p class="text-muted small mb-4">Enter your details to get a customized meal plan</p>
+
+                    <form id="dietBotForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><i class="fas fa-ruler-vertical"></i> Height (cm)</label>
+                                <input type="number" class="form-control" id="dietHeight" required
+                                    placeholder="e.g., 170">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><i class="fas fa-weight"></i> Weight (kg)</label>
+                                <input type="number" class="form-control" id="dietWeight" required
+                                    placeholder="e.g., 70">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><i class="fas fa-birthday-cake"></i> Age</label>
+                                <input type="number" class="form-control" id="dietAge" required placeholder="e.g., 25">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><i class="fas fa-venus-mars"></i> Gender</label>
+                                <select class="form-select" id="dietGender" required>
+                                    <option value="">Select...</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="col-12 mb-4">
+                                <label class="form-label"><i class="fas fa-bullseye"></i> Goal</label>
+                                <select class="form-select" id="dietGoal" required>
+                                    <option value="">Select your goal...</option>
+                                    <option value="lose">Lose Weight</option>
+                                    <option value="maintain">Maintain Weight</option>
+                                    <option value="gain">Gain Muscle</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 btn-lg">
+                            <i class="fas fa-magic"></i> Generate Meal Plan
+                        </button>
+                    </form>
+
+                    <div class="mt-4 text-center">
+                        <img src="{{ url_for('static', filename='images/Nutrition_diet_food_image.png') }}"
+                            alt="Meal Plan Preview" class="img-fluid rounded shadow">
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: AI Generated Plan -->
+            <div class="col-lg-5">
+                <div class="diet-bot-card text-center">
+                    <h4 class="fw-bold mb-3">Your Personalized Plan</h4>
+                    <p class="text-muted small">AI-generated meal recommendations</p>
+
+                    <div id="dietBotLoading" class="my-4" style="display:none;">
+                        <div class="spinner-border text-primary" role="status"></div>
+                        <p class="mt-3 text-info">Generating your personalized diet plan...</p>
+                    </div>
+
+                    <div id="dietPlanResult" class="diet-plan-result mt-3" style="display:none;">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="glow-text mb-0"><i class="fas fa-utensils"></i> Generated Plan</h5>
+                            <button class="btn btn-sm btn-outline-primary" onclick="window.print()">
+                                <i class="fas fa-print"></i> Print
+                            </button>
+                        </div>
+                        <div id="dietPlanContent" class="diet-plan-content"></div>
+                    </div>
+
+                    <div id="emptyPlan" class="text-muted" style="margin-top: 80px;">
+                        <i class="fas fa-robot fa-3x mb-3 text-primary"></i>
+                        <p>Fill out the form to get your personalized meal plan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dietbot_custom.css') }}">
+{% endblock %}
+
+
+{% endblock %} {# closes content block #}
+
+
+{% block extra_js %}
+<script>
+    document.getElementById('dietBotForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const height = document.getElementById('dietHeight').value;
+        const weight = document.getElementById('dietWeight').value;
+        const age = document.getElementById('dietAge').value;
+        const gender = document.getElementById('dietGender').value;
+        const goal = document.getElementById('dietGoal').value;
+
+        const loadingDiv = document.getElementById('dietBotLoading');
+        const resultDiv = document.getElementById('dietPlanResult');
+        const emptyPlan = document.getElementById('emptyPlan');
+
+        // Reset states
+        loadingDiv.style.display = 'block';
+        resultDiv.style.display = 'none';
+        emptyPlan.style.display = 'none';
+
+        try {
+            const response = await fetch('/api/diet-plan', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    height: height,
+                    weight: weight,
+                    age: age,
+                    gender: gender,
+                    goal: goal
+                })
+            });
+
+            const data = await response.json();
+            loadingDiv.style.display = 'none';
+
+            if (data.plan) {
+                // Render plan
+                const planHtml = data.plan
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\n/g, '<br>');
+
+                document.getElementById('dietPlanContent').innerHTML = planHtml;
+                resultDiv.style.display = 'block';
+                // Show chatbot button
+                document.getElementById("chatbotLauncher").style.display = "flex";
+
+
+                // ✅ Hide robot + text
+                emptyPlan.style.display = 'none';
+
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (data.error) {
+                alert('Error: ' + data.error);
+                emptyPlan.style.display = 'block'; // show robot again on error
+            }
+        } catch (error) {
+            loadingDiv.style.display = 'none';
+            emptyPlan.style.display = 'block';
+            alert('An error occurred. Please try again.');
+            console.error('Error:', error);
+        }
+    });
+
+
+
+
+
+</script>
+
+
+
+
+
+{% endblock %}

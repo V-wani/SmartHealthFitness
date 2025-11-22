@@ -1,0 +1,217 @@
+/* ================================
+   ✨ About & Contact Card Styling
+================================ */
+
+/* --- Default (Dark Theme) --- */
+.about-card,
+.contact-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 255, 255, 0.25);
+    border-radius: 15px;
+    padding: 2rem;
+    color: #eaf7ff;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.about-card:hover,
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(0, 255, 255, 0.25);
+}
+
+/* --- Dark Theme Text Styling --- */
+.about-card h2,
+.about-card h3,
+.contact-card h3 {
+    color: #00e0ff;
+    font-weight: 700;
+}
+
+.about-card ul,
+.about-card p,
+.contact-card p,
+.contact-info p {
+    color: #d0ecff;
+    font-size: 0.95rem;
+}
+
+/* --- Light Theme (Readable & Professional) --- */
+body.light-theme .about-section,
+body.light-theme .contact-section {
+    background: linear-gradient(135deg, #f5faff, #bff4ff, #a3d5ff);
+    color: #111;
+}
+
+body.light-theme .about-card,
+body.light-theme .contact-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(141, 190, 225, 0.3);
+    box-shadow: 0 6px 18px rgba(56, 149, 211, 0.25);
+    color: #111;
+}
+
+body.light-theme .about-card h2,
+body.light-theme .about-card h3,
+body.light-theme .contact-card h3 {
+    color: #0078d7;
+    /* bright professional blue for headings */
+    font-weight: 700;
+}
+
+body.light-theme .about-card ul,
+body.light-theme .about-card p,
+body.light-theme .contact-card p,
+body.light-theme .contact-info p {
+    color: #2a2a2a;
+    /* darker gray text for contrast */
+    font-weight: 400;
+}
+
+body.light-theme .about-card li {
+    color: #333;
+}
+
+body.light-theme .contact-info .contact-item {
+    background: rgba(240, 248, 255, 0.9);
+    border: 1px solid rgba(0, 153, 255, 0.2);
+}
+
+body.light-theme .contact-info .contact-item i {
+    color: #0078d7;
+}
+
+/* --- Hover Glow Adjustments for Light Mode --- */
+body.light-theme .about-card:hover,
+body.light-theme .contact-card:hover {
+    box-shadow: 0 0 25px rgba(56, 149, 211, 0.25);
+}
+
+/* --- Buttons in Light Theme --- */
+body.light-theme .btn-glow {
+    background: linear-gradient(135deg, #009dff, #6ed6ff);
+    color: #fff;
+    border: none;
+}
+
+body.light-theme .btn-glow:hover {
+    box-shadow: 0 0 15px rgba(0, 153, 255, 0.5);
+}
+
+/* --- Responsive adjustments --- */
+@media (max-width: 768px) {
+
+    .about-card,
+    .contact-card {
+        padding: 1.5rem;
+    }
+
+    .about-card h2,
+    .about-card h3,
+    .contact-card h3 {
+        font-size: 1.2rem;
+    }
+
+    .about-card p,
+    .about-card li,
+    .contact-card p {
+        font-size: 0.9rem;
+    }
+}
+
+/* ================================
+   📍 Contact Info Alignment Fix
+================================ */
+
+/* Container for all contact rows */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 1rem;
+}
+
+/* Each contact row */
+.contact-info .contact-item {
+    display: flex;
+    align-items: center;
+    /* ✅ Align icon and text vertically */
+    gap: 10px;
+    /* Space between icon and text */
+    background: rgba(173, 216, 230, 0.2);
+    /* Light transparent blue */
+    border: 1px solid rgba(0, 123, 255, 0.2);
+    border-radius: 6px;
+    padding: 10px 12px;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.contact-info .contact-item:hover {
+    background: rgba(0, 153, 255, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(0, 153, 255, 0.25);
+}
+
+/* ✅ Icon alignment fix */
+.contact-info .contact-item i {
+    color: #0078d7;
+    font-size: 1.1rem;
+    width: 24px;
+    /* Keeps consistent space */
+    text-align: center;
+    /* Centers the icon */
+    flex-shrink: 0;
+    /* Prevents icon from resizing */
+    margin-top: 2px;
+    /* Fine vertical alignment */
+}
+
+/* ✅ Text alignment fix */
+.contact-info .contact-item p {
+    margin: 0;
+    color: #1c1c1c;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+}
+
+/* Responsive adjustment */
+@media (max-width: 576px) {
+    .contact-info .contact-item {
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .contact-info .contact-item i {
+        font-size: 1rem;
+        margin-top: 1px;
+    }
+
+    .contact-info .contact-item p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Contact Icons Size Fix */
+.contact-info .contact-item i {
+    color: #0078d7;
+    /* Professional blue color */
+    font-size: 1.35rem;
+    /* 🔥 Increased size (was 1.1rem) */
+    width: 30px;
+    /* Slightly wider for spacing balance */
+    text-align: center;
+    /* Keeps icons visually centered */
+    flex-shrink: 0;
+    /* Prevent icons from shrinking */
+    margin-top: 1px;
+    /* Small vertical alignment adjustment */
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* Optional hover effect (adds slight glow) */
+.contact-info .contact-item:hover i {
+    color: #00aaff;
+    transform: scale(1.15);
+}

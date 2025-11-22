@@ -1,0 +1,114 @@
+/* ==============================
+   🌍 Health Awareness Cards
+   (Same Theme as Gym Section)
+============================== */
+
+.awareness-section,
+.gym-section {
+    background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+    color: #fff;
+}
+
+/* Card styling (same as .yoga-card) */
+.yoga-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 12px;
+    transition: all 0.4s ease;
+    height: 100%;
+}
+
+.yoga-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+/* Icon styling */
+.yoga-icon {
+    background: rgba(0, 255, 255, 0.1);
+    border-radius: 50%;
+    color: #00e0ff;
+    transition: transform 0.4s ease;
+}
+
+.yoga-card:hover .yoga-icon {
+    transform: scale(1.05);
+}
+
+/* Subtitle + text colors */
+.yoga-subtitle {
+    color: #00e0ff;
+    font-weight: 500;
+}
+
+.yoga-card h4 {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.yoga-card p {
+    color: #c2c1c1;
+}
+
+/* Benefits list */
+.benefits ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.benefits li::before {
+    content: "• ";
+    color: #00bcd4;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #00e0ff, #00ff88);
+    border: none;
+    color: #000;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+/* 🌤 Light Theme (same as style.css light mode) */
+body.light-theme .awareness-section,
+body.light-theme .gym-section {
+    background: linear-gradient(135deg, #f5faff, #bff4ff, #a3d5ff);
+    color: #0a0a0a;
+}
+
+body.light-theme .yoga-card {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(141, 190, 225, 0.3);
+    box-shadow: 0 10px 30px rgba(141, 190, 225, 0.3);
+}
+
+body.light-theme .yoga-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(56, 149, 211, 0.4);
+}
+
+body.light-theme .yoga-subtitle {
+    color: #3895D3;
+}
+
+body.light-theme .yoga-card h4,
+body.light-theme .yoga-card p,
+body.light-theme .benefits li {
+    color: #0a0a0a;
+}
+
+body.light-theme .btn-primary {
+    background: linear-gradient(135deg, #009dff, #6ed6ff);
+    color: #fff;
+    border: none;
+}
+
+body.light-theme .btn-primary:hover {
+    box-shadow: 0 0 15px rgba(0, 153, 255, 0.4);
+}

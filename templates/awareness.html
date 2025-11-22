@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Health Awareness - Smart Health Portal{% endblock %}
+{% block content %}
+
+<section class="page-header text-center py-5">
+    <div class="container">
+        <h1 class="fw-bold glow-text mb-2" data-aos="fade-down">Health Awareness</h1>
+        <p class="lead text-muted" data-aos="fade-up">
+            Stay informed with the latest health and wellness tips to live a better and balanced life.
+        </p>
+    </div>
+</section>
+
+<section class="gym-section py-5"> <!-- 👈 same section class for identical theme -->
+    <div class="container">
+        <div class="row g-4">
+            {% set awareness_cards = [
+            {'icon':'fa-apple-alt','title':'Eat Smart, Live Longer','subtitle':'Balanced Nutrition',
+            'desc':'Include fruits, vegetables, and grains in your daily meals for better immunity and energy.',
+            'benefits':['Boosts immunity','Improves digestion','Supports brain function']},
+
+            {'icon':'fa-running','title':'Stay Active Daily','subtitle':'Physical Fitness',
+            'desc':'At least 30 minutes of activity daily improves your stamina and strength.',
+            'benefits':['Improves heart health','Increases endurance','Boosts metabolism']},
+
+            {'icon':'fa-bed','title':'Prioritize Sleep','subtitle':'Rest & Recovery',
+            'desc':'Getting 7–8 hours of quality sleep helps body recovery and reduces stress.',
+            'benefits':['Improves memory','Boosts focus','Restores energy']},
+
+            {'icon':'fa-water','title':'Stay Hydrated','subtitle':'Water for Health',
+            'desc':'Drink enough water every day to keep your body energized and focused.',
+            'benefits':['Prevents fatigue','Improves digestion','Enhances skin health']},
+
+            {'icon':'fa-brain','title':'Mental Wellness','subtitle':'Mind Balance',
+            'desc':'Meditate, read, and take breaks to maintain emotional and mental strength.',
+            'benefits':['Reduces stress','Improves mood','Enhances focus']},
+
+            {'icon':'fa-heartbeat','title':'Regular Checkups','subtitle':'Preventive Health',
+            'desc':'Early detection saves lives—regular checkups prevent many chronic diseases.',
+            'benefits':['Tracks health','Reduces risks','Builds awareness']}
+            ] %}
+
+            {% for c in awareness_cards %}
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+                <div class="yoga-card text-center p-3 shadow-sm rounded">
+                    <div class="yoga-icon mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle shadow-sm overflow-hidden"
+                        style="width: 100px; height: 100px;">
+                        <i class="fas {{ c.icon }} fa-2x text-primary"></i>
+                    </div>
+                    <h4>{{ c.title }}</h4>
+                    <p class="yoga-subtitle">{{ c.subtitle }}</p>
+                    <p>{{ c.desc }}</p>
+
+                    <div class="benefits text-start">
+                        <h6>Benefits:</h6>
+                        <ul>
+                            {% for b in c.benefits %}
+                            <li>{{ b }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <div class="text-start">
+                        <a href="#" class="btn btn-primary btn-sm">
+                            <i class="fas fa-book-open"></i> Read More
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/awareness_cards.css') }}">
+{% endblock %}

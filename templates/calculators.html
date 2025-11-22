@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}Health Calculators - Smart Health Portal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="glow-text" data-aos="fade-down">Health Calculators</h1>
+        <p class="lead" data-aos="fade-up">Calculate your health metrics instantly</p>
+    </div>
+</section>
+
+<section class="calculators-section py-5">
+    <div class="container">
+        <ul class="nav nav-pills mb-4 justify-content-center" id="calculatorTabs" role="tablist" data-aos="fade-up">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="bmi-tab" data-bs-toggle="pill" data-bs-target="#bmi"
+                    type="button">BMI</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="bmr-tab" data-bs-toggle="pill" data-bs-target="#bmr"
+                    type="button">BMR</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="calorie-tab" data-bs-toggle="pill" data-bs-target="#calorie"
+                    type="button">Calorie</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="bodyfat-tab" data-bs-toggle="pill" data-bs-target="#bodyfat"
+                    type="button">Body Fat</button>
+            </li>
+        </ul>
+
+        <div class="tab-content " id="calculatorTabContent">
+            <div class="tab-pane fade show active" id="bmi" role="tabpanel">
+                <div class="calculator-card" data-aos="fade-up">
+                    <h3 class="text-center mb-4">BMI Calculator</h3>
+                    <p class="text-center text-muted cm cm">Body Mass Index measures body fat based on height and weight
+                    </p>
+                    <form id="bmiForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Weight (kg)</label>
+                                <input type="number" class="form-control" id="bmiWeight" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Height (cm)</label>
+                                <input type="number" class="form-control" id="bmiHeight" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-glow">Calculate BMI</button>
+                    </form>
+                    <div id="bmiResult" class="result-box mt-4" style="display:none;">
+                        <h4>Your BMI: <span id="bmiValue" class="glow-text"></span></h4>
+                        <p>Category: <span id="bmiCategory"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="bmr" role="tabpanel">
+                <div class="calculator-card" data-aos="fade-up">
+                    <h3 class="text-center mb-4">BMR Calculator</h3>
+                    <p class="text-center text-muted cm">Basal Metabolic Rate - calories burned at rest</p>
+                    <form id="bmrForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Weight (kg)</label>
+                                <input type="number" class="form-control" id="bmrWeight" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Height (cm)</label>
+                                <input type="number" class="form-control" id="bmrHeight" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Age (years)</label>
+                                <input type="number" class="form-control" id="bmrAge" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Gender</label>
+                                <select class="form-control" id="bmrGender" required>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-glow">Calculate BMR</button>
+                    </form>
+                    <div id="bmrResult" class="result-box mt-4" style="display:none;">
+                        <h4>Your BMR: <span id="bmrValue" class="glow-text"></span> calories/day</h4>
+                        <p>This is the amount of calories your body burns at rest.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="calorie" role="tabpanel">
+                <div class="calculator-card" data-aos="fade-up">
+                    <h3 class="text-center mb-4">Calorie Calculator</h3>
+                    <p class="text-center text-muted cm">Daily calorie needs based on activity level</p>
+                    <form id="calorieForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Weight (kg)</label>
+                                <input type="number" class="form-control" id="calorieWeight" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Height (cm)</label>
+                                <input type="number" class="form-control" id="calorieHeight" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Age (years)</label>
+                                <input type="number" class="form-control" id="calorieAge" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Gender</label>
+                                <select class="form-control" id="calorieGender" required>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label>Activity Level</label>
+                                <select class="form-control" id="calorieActivity" required>
+                                    <option value="sedentary">Sedentary (little or no exercise)</option>
+                                    <option value="light">Light (exercise 1-3 days/week)</option>
+                                    <option value="moderate">Moderate (exercise 3-5 days/week)</option>
+                                    <option value="active">Active (exercise 6-7 days/week)</option>
+                                    <option value="very_active">Very Active (intense exercise daily)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-glow">Calculate Calories</button>
+                    </form>
+                    <div id="calorieResult" class="result-box mt-4" style="display:none;">
+                        <h4>Daily Calorie Needs: <span id="calorieValue" class="glow-text"></span> calories/day</h4>
+                        <p>This is the amount of calories you need to maintain your current weight.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="bodyfat" role="tabpanel">
+                <div class="calculator-card" data-aos="fade-up">
+                    <h3 class="text-center mb-4">Body Fat Calculator</h3>
+                    <p class="text-center text-muted cm">Estimate your body fat percentage</p>
+                    <form id="bodyfatForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Weight (kg)</label>
+                                <input type="number" class="form-control" id="bodyfatWeight" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Height (cm)</label>
+                                <input type="number" class="form-control" id="bodyfatHeight" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Age (years)</label>
+                                <input type="number" class="form-control" id="bodyfatAge" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Gender</label>
+                                <select class="form-control" id="bodyfatGender" required>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-glow">Calculate Body Fat</button>
+                    </form>
+                    <div id="bodyfatResult" class="result-box mt-4" style="display:none;">
+                        <h4>Body Fat: <span id="bodyfatValue" class="glow-text"></span>%</h4>
+                        <p>This is an estimate based on BMI and age.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/calculators.js') }}"></script>
+{% endblock %}
+

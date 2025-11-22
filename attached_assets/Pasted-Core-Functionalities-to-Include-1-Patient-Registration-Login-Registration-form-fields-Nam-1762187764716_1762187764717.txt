@@ -1,0 +1,127 @@
+Core Functionalities to Include
+🧍‍♀️ 1. Patient Registration & Login
+
+Registration form fields: Name, Age, Gender, Email, Password, Contact.
+
+Login via email & password.
+
+Store passwords with bcrypt hash (no plain text).
+
+Session-based authentication (Flask session).
+
+Patients can:
+
+View own health records
+
+Book appointments
+
+View doctor prescriptions
+
+🩺 2. Doctor Dashboard
+
+After login (role = doctor), redirect to /doctor/dashboard.
+
+Features:
+
+View assigned patients
+
+Add or edit patient details (CRUD)
+
+Upload prescriptions (PDF or image)
+
+Approve or reject appointment requests
+
+View analytics (patient count, upcoming appointments)
+
+📋 3. Patient Health Record Management
+
+CRUD: Create, Read, Update, Delete patient health records.
+
+Store records in patient_records table:
+
+id, patient_id, doctor_id, disease, diagnosis, treatment, prescription_file, date
+
+
+Allow doctors to upload PDFs; store in /static/prescriptions/ folder.
+
+Allow patients to view/download their prescription file.
+
+🧾 4. Prescription Upload & Download
+
+Upload via doctor dashboard.
+
+Flask handles uploads:
+
+app.config['UPLOAD_FOLDER'] = 'static/prescriptions'
+
+
+Download link visible on patient dashboard.
+
+Validate file size (<5 MB) and extension (pdf, jpg, png).
+
+📅 5. Appointment Scheduling System
+
+Patients can request appointments with a doctor.
+
+Doctor can accept or decline.
+
+Database table:
+
+appointments(id, patient_id, doctor_id, date, time, status)
+
+
+Automatic email confirmation (optional — Flask-Mail).
+
+🧑‍💼 6. Admin Control Panel
+
+Admin login → /admin/dashboard.
+
+Manage all users (Add/Delete/Edit doctors/patients).
+
+View statistics: total doctors, patients, appointments.
+
+Approve new doctor registrations.
+
+Access logs for security and changes.
+
+🔐 Security Requirements
+
+Passwords → hashed using bcrypt.
+
+Inputs → validated with Flask-WTF or express-validator.
+
+Database → SQLAlchemy ORM (prevents SQL Injection).
+
+CSRF protection → Flask-WTF CSRF token.
+
+Role-based routing → only admin/doctor/patient can access their pages.
+
+File upload security:
+
+Restrict extensions (.pdf, .jpg, .png)
+
+Generate unique file names using UUIDs
+
+Store only file path in DB, not binary data
+
+HTTPS-ready setup for deployment
+
+💾 Database Schema
+Table	Columns
+users	id, name, email, password, role (‘patient’, ‘doctor’, ‘admin’)
+patients	id, user_id, age, gender, contact
+doctors	id, user_id, specialization, experience
+patient_records	id, patient_id, doctor_id, disease, diagnosis, treatment, prescription_file, date
+appointments	id, patient_id, doctor_id, date, time, status
+messages	id, name, email, message, date
+🧮 Frontend (Dark Theme Design)
+
+Navbar → Smart Health Portal (left), links → Home, Awareness, Yoga, Gym, Calculators, Diet Bot, Login.
+
+Sidebar on dashboards (Admin/Doctor/Patient) with options and icons.
+
+Cards for stats: “Total Patients”, “Upcoming Appointments”, etc.
+
+Black background (#0d1117), neon blue/green text.
+
+Responsive Bootstrap 5 layout.

@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block title %}Profile - Smart Health Portal{% endblock %}
+{% block content %}
+
+<div class="profile-container">
+  <div class="profile-wrapper">
+
+    <!-- LEFT: Profile Info -->
+    <div class="profile-box">
+      <!-- Avatar + User Info -->
+      <div class="text-center mb-4">
+        <img src="{{ url_for('static', filename='images/avatar.jpeg') }}" alt="User Avatar"
+          class="avatar-img rounded-circle shadow" width="130" height="130">
+        <div class="mt-2">
+          <button class="btn btn-sm btn-edit-avatar">
+            <i class="fas fa-camera"></i> Change Photo
+          </button>
+        </div>
+      </div>
+
+      <!-- Username + Email -->
+      <div class="text-md-center">
+        <h4 class="fw-bold text-glow mb-1">{{ user.username if user.username else user.name }}</h4>
+        <p class="text-email mb-3">{{ user.email }}</p>
+      </div>
+
+      <hr class="text-glow">
+
+      <!-- Editable Profile Details -->
+      <div class="profile-info text-start mt-3">
+        <h5 class="text-center text-glow mb-3">Profile Details</h5>
+        <form id="profileForm" action="{{ url_for('update_profile') }}" method="POST">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" id="username" class="form-control" placeholder="Set your username"
+              value="{{ user.username if user.username else user.name }}">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" name="name" id="name" class="form-control" placeholder="Enter full name"
+              value="{{ user.name if user else '' }}">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" id="email" class="form-control" value="{{ user.email if user else '' }}"
+              readonly>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Mobile Number</label>
+            <input type="text" name="phone" id="phone" class="form-control" placeholder="Enter mobile number"
+              value="{{ user.phone if user.phone else '' }}">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Gender</label>
+            <select name="gender" id="gender" class="form-control">
+              <option {% if user.gender=='Male' %}selected{% endif %}>Male</option>
+              <option {% if user.gender=='Female' %}selected{% endif %}>Female</option>
+              <option {% if user.gender=='Other' %}selected{% endif %}>Other</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">State</label>
+            <input type="text" name="state" id="state" class="form-control" placeholder="Enter your state"
+              value="{{ user.state if user.state else '' }}">
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 mt-2">
+            <i class="fas fa-save"></i> Save Profile
+          </button>
+        </form>
+      </div>
+
+      <hr class="text-glow mt-4">
+      <a href="{{ url_for('logout') }}" class="btn btn-danger w-100 mt-3 mb-2">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+
+    <!-- RIGHT: Upload Section -->
+    <div class="upload-box">
+      <form action="{{ url_for('upload_prescription') }}" method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label fw-bold text-glow">Title:</label>
+          <input type="text" name="title" class="form-control" placeholder="Enter prescription title..." required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold text-glow">Description:</label>
+          <textarea name="description" class="form-control" placeholder="Enter short description..." required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-bold text-glow">Upload File (PDF, JPG, PNG):</label>
+          <input type="file" name="file" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          <i class="fas fa-upload"></i> Upload File
+        </button>
+      </form>
+
+      <hr class="my-4">
+
+      <h4 class="mb-3 text-center glow-text">Your Uploaded Prescriptions</h4>
+      <div class="list-group">
+        {% if files %}
+        {% for file in files %}
+        <a href="{{ file.url }}" target="_blank"
+          class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ file.title if file.title else file.file_name }}</strong><br>
+            <small class="text-muted">{{ file.description }}</small>
+          </div>
+          <span class="badge bg-info text-dark">
+            {% if file.uploaded_at %}
+            {{ file.uploaded_at.strftime('%Y-%m-%d %H:%M') if file.uploaded_at.__class__.__name__ == 'datetime' else
+            file.uploaded_at }}
+            {% else %}
+            Pending...
+            {% endif %}
+          </span>
+        </a>
+        {% endfor %}
+        {% else %}
+        <p class="text-center text-muted">No prescriptions uploaded yet.</p>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}

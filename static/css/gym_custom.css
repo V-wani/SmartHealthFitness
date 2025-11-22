@@ -1,0 +1,53 @@
+.gym-section {
+  background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+  color: #fff;
+}
+
+.yoga-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  transition: all 0.4s ease;
+}
+
+.yoga-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.yoga-icon img {
+  border-radius: 50%;
+  transition: transform 0.4s ease;
+}
+
+.yoga-card:hover img {
+  transform: scale(1.05);
+}
+
+.yoga-subtitle {
+  color: #00e0ff;
+  font-weight: 500;
+}
+
+.benefits ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.benefits li::before {
+  content: "• ";
+  color: #00bcd4;
+}
+
+.filter-select {
+  width: 180px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  color: #00e0ff;
+  border-radius: 6px;
+  padding: 6px;
+}
+
+.filter-select:focus {
+  outline: none;
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Smart Health Portal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="glow-text" data-aos="fade-down">Login</h1>
+        <p class="lead" data-aos="fade-up">Access your Prescriptions record</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="calculator-card" data-aos="fade-up">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="email" class="form-label"><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" class="form-control" id="password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 btn-glow">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </form>
+
+                    <div id="loginError" class="alert alert-danger mt-3" style="display:none;"></div>
+
+                    <div class="text-center mt-4">
+                        <p>Don't have an account? <a href="/register" class="glow-text">Register here</a></p>
+                        <!-- <p class="text-muted mt-3"><small>Demo Admin: admin@smarthealthportal.com / admin123</small></p> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Firebase + Auth Integration -->
+<script type="module">
+    // ✅ Import Firebase SDKs
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    // ✅ Your Firebase Config (matches your backend Firebase Admin credentials)
+    const firebaseConfig = {
+        apiKey: "AIzaSyAJVIxarMnpK73EIrpGVe7nDAR6kwQF8jI",
+        authDomain: "smarthealthfitness-ca3e5.firebaseapp.com",
+        projectId: "smarthealthfitness-ca3e5",
+        // ❌ Old incorrect bucket name in some versions:
+        // storageBucket: "smarthealthfitness-ca3e5.firebasestorage.app",
+        // ✅ Correct Firebase Storage bucket format:
+        storageBucket: "smarthealthfitness-ca3e5.appspot.com",
+        messagingSenderId: "523863950899",
+        appId: "1:523863950899:web:83f109396e0a87e393c546",
+        measurementId: "G-1LB603FRHS"
+    };
+
+    // ✅ Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // ✅ Handle form submission and connect Firebase → Flask
+    document.getElementById('loginForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const errorDiv = document.getElementById('loginError');
+        errorDiv.style.display = 'none';
+
+        try {
+            // 1️⃣ Sign in user via Firebase Authentication
+            const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            const user = userCredential.user;
+
+            // 2️⃣ Get Firebase ID Token for backend verification
+            const idToken = await user.getIdToken();
+
+            // 3️⃣ Send token to Flask backend for session creation
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            const response = await fetch("/sessionLogin", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ idToken })
+            });
+
+            const data = await response.json();
+
+            if (data.status === "success") {
+                // ✅ Redirect to profile on successful login
+                window.location.href = "/profile";
+            } else {
+                // ⚠️ Display error if backend returns failure
+                errorDiv.textContent = data.message || "Login failed.";
+                errorDiv.style.display = "block";
+            }
+        } catch (error) {
+            // ❌ Handle Firebase Auth errors (like invalid credentials)
+            console.error("Login Error:", error);
+            errorDiv.textContent = "Error: " + error.message;
+            errorDiv.style.display = "block";
+        }
+    });
+</script>
+{% endblock %}

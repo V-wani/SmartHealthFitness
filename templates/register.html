@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Smart Health Portal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="glow-text" data-aos="fade-down">Register</h1>
+        <p class="lead" data-aos="fade-up">Create your account</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="calculator-card" data-aos="fade-up">
+                    <h3 class="text-center mb-4">Create Account</h3>
+
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label for="name" class="form-label"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label"><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" class="form-control" id="password" required minlength="6">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="role" class="form-label"><i class="fas fa-user-tag"></i> Register As</label>
+                            <select class="form-control" id="role" required>
+                                <option value="patient">Patient</option>
+                                <option value="doctor">Doctor</option>
+                            </select>
+                        </div>
+
+                        <div id="patientFields">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="age" class="form-label">Age</label>
+                                    <input type="number" class="form-control" id="age">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="gender" class="form-label">Gender</label>
+                                    <select class="form-control" id="gender">
+                                        <option value="">Select...</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="contact" class="form-label">Contact Number</label>
+                                <input type="tel" class="form-control" id="contact">
+                            </div>
+                        </div>
+
+                        <div id="doctorFields" style="display:none;">
+                            <div class="mb-3">
+                                <label for="specialization" class="form-label">Specialization</label>
+                                <input type="text" class="form-control" id="specialization">
+                            </div>
+                            <div class="mb-3">
+                                <label for="experience" class="form-label">Years of Experience</label>
+                                <input type="number" class="form-control" id="experience">
+                            </div>
+                            <div class="mb-3">
+                                <label for="doctorContact" class="form-label">Contact Number</label>
+                                <input type="tel" class="form-control" id="doctorContact">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 btn-glow">
+                            <i class="fas fa-user-plus"></i> Register
+                        </button>
+                    </form>
+
+                    <div id="registerSuccess" class="alert alert-success mt-3" style="display:none;"></div>
+                    <div id="registerError" class="alert alert-danger mt-3" style="display:none;"></div>
+
+                    <div class="text-center mt-4">
+                        <p>Already have an account? <a href="/login" class="glow-text">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('role').addEventListener('change', function () {
+        const patientFields = document.getElementById('patientFields');
+        const doctorFields = document.getElementById('doctorFields');
+
+        if (this.value === 'doctor') {
+            patientFields.style.display = 'none';
+            doctorFields.style.display = 'block';
+        } else {
+            patientFields.style.display = 'block';
+            doctorFields.style.display = 'none';
+        }
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const role = document.getElementById('role').value;
+        const formData = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value,
+            role: role
+        };
+
+        if (role === 'patient') {
+            formData.age = document.getElementById('age').value;
+            formData.gender = document.getElementById('gender').value;
+            formData.contact = document.getElementById('contact').value;
+        } else {
+            formData.specialization = document.getElementById('specialization').value;
+            formData.experience = document.getElementById('experience').value;
+            formData.contact = document.getElementById('doctorContact').value;
+        }
+
+        const successDiv = document.getElementById('registerSuccess');
+        const errorDiv = document.getElementById('registerError');
+
+        successDiv.style.display = 'none';
+        errorDiv.style.display = 'none';
+
+        try {
+            const response = await fetch('/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const data = await response.json();
+
+            if (data.status === 'success') {
+                successDiv.textContent = data.message;
+                successDiv.style.display = 'block';
+                document.getElementById('registerForm').reset();
+
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 2000);
+            } else {
+                errorDiv.textContent = data.message;
+                errorDiv.style.display = 'block';
+            }
+        } catch (error) {
+            errorDiv.textContent = 'An error occurred. Please try again.';
+            errorDiv.style.display = 'block';
+        }
+    });
+</script>
+{% endblock %}

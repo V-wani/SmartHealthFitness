@@ -1,0 +1,974 @@
+/* ===================================
+   🌿 Health Awareness Page Styling
+   (Responsive + same color theme)
+=================================== */
+
+/* Section background same as gym */
+.awareness-section {
+  background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+  color: #fff;
+  padding: 60px 0;
+  overflow-x: hidden;
+  /* Prevent sideways scrolling */
+}
+
+/* Awareness Cards (same as .yoga-card from gym.css) */
+.yoga-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  text-align: center;
+  padding: 1.5rem;
+  height: 100%;
+}
+
+.yoga-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.25);
+}
+
+/* Icon area */
+.yoga-icon {
+  background: rgba(0, 255, 255, 0.1);
+  border-radius: 50%;
+  color: #00e0ff;
+  transition: transform 0.4s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 1rem;
+  width: 90px;
+  height: 90px;
+}
+
+.yoga-card:hover .yoga-icon {
+  transform: scale(1.05);
+}
+
+/* Titles & Subtitles */
+.yoga-card h4 {
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
+}
+
+.yoga-subtitle {
+  color: #00e0ff;
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.yoga-card p {
+  color: #c2c1c1;
+  font-size: 0.9rem;
+}
+
+/* Benefits List */
+.benefits {
+  text-align: left;
+  margin-top: 0.5rem;
+}
+
+.benefits h6 {
+  color: #00e0ff;
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.benefits ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.benefits li {
+  color: #c2c1c1;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.benefits li::before {
+  content: "• ";
+  color: #00bcd4;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #00e0ff, #00ff88);
+  border: none;
+  color: #000;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+  padding: 6px 14px;
+  margin-top: 0.5rem;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px rgba(0, 243, 255, 0.5);
+}
+
+/* ===================================
+   🌤 Light Theme (Pastel Blue Style)
+=================================== */
+body.light-theme .awareness-section {
+  background: linear-gradient(135deg, #f5faff, #bff4ff, #a3d5ff);
+  color: #0a0a0a;
+}
+
+body.light-theme .yoga-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(141, 190, 225, 0.3);
+  box-shadow: 0 8px 25px rgba(141, 190, 225, 0.3);
+}
+
+body.light-theme .yoga-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(56, 149, 211, 0.4);
+}
+
+body.light-theme .yoga-subtitle {
+  color: #3895D3;
+}
+
+body.light-theme .yoga-card h4,
+body.light-theme .yoga-card p,
+body.light-theme .benefits li {
+  color: #0a0a0a;
+}
+
+body.light-theme .btn-primary {
+  background: linear-gradient(135deg, #009dff, #6ed6ff);
+  color: #fff;
+  border: none;
+}
+
+body.light-theme .btn-primary:hover {
+  box-shadow: 0 0 15px rgba(0, 153, 255, 0.4);
+}
+
+/* ===================================
+   📱 RESPONSIVE FIXES
+=================================== */
+
+/* Medium Devices (Tablets) */
+@media (max-width: 992px) {
+  .yoga-card {
+    padding: 1.25rem;
+  }
+
+  .yoga-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .yoga-card h4 {
+    font-size: 1.1rem;
+  }
+
+  .yoga-card p {
+    font-size: 0.9rem;
+  }
+
+  .benefits li {
+    font-size: 0.85rem;
+  }
+}
+
+/* Small Devices (Mobiles ≤ 576px) */
+@media (max-width: 576px) {
+  .awareness-section {
+    padding: 40px 0;
+  }
+
+  /* Make row stack vertically */
+  .row.g-4 {
+    display: flex;
+    flex-direction: column !important;
+    align-items: center;
+    justify-content: center;
+    gap: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Force each column to full width */
+  .col-md-6.col-lg-4 {
+    width: 100% !important;
+    max-width: 370px !important;
+    padding: 0 !important;
+  }
+
+  .yoga-card {
+    width: 95%;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  .yoga-icon {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 0.8rem;
+  }
+
+  .yoga-card h4 {
+    font-size: 1rem;
+  }
+
+  .yoga-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .yoga-card p {
+    font-size: 0.85rem;
+  }
+
+  .benefits h6 {
+    font-size: 0.85rem;
+  }
+
+  .benefits li {
+    font-size: 0.8rem;
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 8px;
+    font-size: 0.85rem;
+  }
+}
+
+/* ===========================================
+   📱 FIX: Profile + Upload Sections on Mobile
+=========================================== */
+
+/* Prevent horizontal scroll everywhere */
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Container fix for small devices */
+.container {
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Stack the boxes vertically on mobile */
+@media (max-width: 768px) {
+  .row.justify-content-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto !important;
+    width: 100%;
+    gap: 1.5rem;
+  }
+
+  /* Make both boxes full width, centered */
+  .profile-box,
+  .upload-box {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    border-radius: 14px;
+  }
+
+  /* Ensure upload box fits perfectly */
+  .upload-box {
+    background: linear-gradient(135deg, #0a0a0a, #1b1b2a);
+    border: 1px solid rgba(0, 255, 255, 0.25);
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+  }
+
+  /* Make inner form fit container width */
+  .upload-box form,
+  .profile-box form {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Fix padding of form controls */
+  .form-control,
+  textarea {
+    width: 100%;
+    max-width: 100%;
+    font-size: 0.9rem;
+  }
+
+  /* Fix buttons for mobile */
+  .btn {
+    width: 100%;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+}
+
+/* Extra safety for ultra-small screens (≤ 420px) */
+@media (max-width: 420px) {
+
+  .profile-box,
+  .upload-box {
+    max-width: 340px;
+  }
+}
+
+/* ===========================================
+   🧱 NEW FLEX LAYOUT (No Bootstrap Grid)
+=========================================== */
+
+.profile-container {
+  width: 100%;
+  padding: 2rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  overflow-x: hidden;
+}
+
+.profile-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* Both sections look balanced */
+.profile-box,
+.upload-box {
+  flex: 1 1 450px;
+  max-width: 480px;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Mobile fix */
+@media (max-width: 768px) {
+  .profile-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .profile-box,
+  .upload-box {
+    width: 92%;
+    max-width: 380px;
+  }
+}
+
+/* Ultra-small phones */
+@media (max-width: 420px) {
+
+  .profile-box,
+  .upload-box {
+    max-width: 340px;
+    padding: 1rem;
+  }
+}
+
+/* ===========================================
+   ✅ Responsive Profile + Upload Layout (Grid-Free)
+=========================================== */
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 60px 0;
+  overflow-x: hidden;
+}
+
+.profile-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2rem;
+  max-width: 1100px;
+  width: 100%;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* Profile and Upload boxes */
+.profile-box,
+.upload-box {
+  flex: 1 1 450px;
+  max-width: 480px;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.15);
+}
+
+/* Mobile Fix */
+@media (max-width: 768px) {
+  .profile-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .profile-box,
+  .upload-box {
+    width: 95%;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+}
+
+/* -------------------------------------------------
+   PROFILE PAGE – MOBILE-FIRST RESPONSIVE
+   Works on every phone (320 px → 576 px)
+------------------------------------------------- */
+
+/* ---- 1. GLOBAL RESET ------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* ---- 2. CONTAINER ---------------------------------------------------- */
+.profile-container {
+  min-height: 100vh;
+  padding: 40px 15px;
+  background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ---- 3. WRAPPER – flex, wrap, gap ----------------------------------- */
+.profile-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  /* <-- forces stacking */
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1100px;
+  justify-content: center;
+}
+
+/* ---- 4. BOTH BOXES --------------------------------------------------- */
+.profile-box,
+.upload-box {
+  flex: 1 1 340px;
+  /* base width for tiny phones */
+  max-width: 420px;
+  /* never wider than this */
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(0, 255, 255, .2);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 0 15px rgba(0, 255, 255, .15);
+}
+
+/* ---- 5. FORCE FULL-WIDTH ON MOBILE ---------------------------------- */
+@media (max-width: 768px) {
+  .profile-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-box,
+  .upload-box {
+    width: 100% !important;
+    max-width: 380px !important;
+    /* comfortable reading width */
+    margin: 0 auto;
+  }
+
+  /* ---- INPUTS & BUTTONS ---- */
+  .form-control,
+  textarea,
+  .btn {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: .95rem !important;
+  }
+
+  .btn {
+    padding: .65rem !important;
+  }
+}
+
+/* ---- 6. ULTRA-SMALL PHONES (≤ 340 px) ------------------------------- */
+@media (max-width: 340px) {
+
+  .profile-box,
+  .upload-box {
+    max-width: 100% !important;
+    padding: 1rem;
+  }
+}
+
+/* ---- 7. LIGHT THEME (optional – keep if you use it) ---------------- */
+body.light-theme .profile-container {
+  background: #f5faff;
+}
+
+body.light-theme .profile-box,
+body.light-theme .upload-box {
+  background: rgba(255, 255, 255, .85);
+  border-color: rgba(141, 190, 225, .3);
+}
+
+
+
+
+/* now */
+/* ===============================
+   🧬 Profile Page Styling (Fixed Responsive)
+================================*/
+
+/* Overall Container */
+.profile-container {
+  padding: 40px 10px;
+  width: 100%;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.profile-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* Boxes Base */
+.profile-box,
+.upload-box {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  border-radius: 14px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  padding: 25px;
+  flex: 1 1 420px;
+  min-width: 320px;
+  max-width: 480px;
+  overflow: hidden;
+}
+
+.profile-box:hover,
+.upload-box:hover {
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.3),
+    0 0 50px rgba(0, 255, 255, 0.2);
+  transform: scale(1.01);
+}
+
+/* Avatar Section */
+.avatar-img {
+  border: 3px solid #00e0ff;
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+}
+
+.btn-edit-avatar {
+  font-size: 0.8rem;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #00d4ff, #0084ff);
+  border: none;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.btn-edit-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 8px rgba(0, 200, 255, 0.6);
+}
+
+/* Text & Labels */
+.text-email {
+  color: rgba(0, 255, 255, 0.85) !important;
+  font-size: 0.95rem;
+}
+
+.form-label {
+  color: #00e0ff;
+  font-weight: 500;
+}
+
+.form-control,
+textarea {
+  background-color: rgba(20, 20, 20, 0.8);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  color: white;
+}
+
+.form-control:focus {
+  border-color: #00e0ff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+}
+
+/* Upload Box Theme */
+.upload-box {
+  background: linear-gradient(135deg, #0a0a0a, #1b1b2a);
+  color: white;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.upload-box h4 {
+  color: #00e0ff;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #00e0ff, #00ff88);
+  color: #000;
+  border: none;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff3b3b, #ff7a7a);
+  border: none;
+}
+
+/* ===== Responsive Fixes ===== */
+
+/* 📱 Mobile & Small Tablets */
+@media (max-width: 768px) {
+  .profile-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.8rem;
+  }
+
+  .profile-box,
+  .upload-box {
+    width: 95%;
+    max-width: 400px;
+    padding: 20px;
+    margin: 0 auto;
+  }
+
+  .avatar-img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .btn-edit-avatar {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+  }
+
+  .form-control,
+  textarea {
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    width: 100%;
+  }
+
+  /* Fix overflow issue */
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* 📱 Extra Small Devices (Phones ≤ 420px) */
+@media (max-width: 420px) {
+
+  .profile-box,
+  .upload-box {
+    max-width: 340px;
+    padding: 18px;
+  }
+
+  .form-label,
+  .btn {
+    font-size: 0.85rem;
+  }
+
+  .text-email {
+    font-size: 0.85rem;
+  }
+}
+
+/* Subtle Animation */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+  }
+
+  100% {
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+  }
+}
+
+.profile-box,
+.upload-box {
+  animation: pulse-glow 5s infinite ease-in-out;
+}
+
+/* ===============================
+   👤 PROFILE PAGE - RESPONSIVE FIX
+   (Dark Neon Theme + Mobile Support)
+=================================== */
+
+body {
+  background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ===== Base Containers ===== */
+.profile-container {
+  display: flex;
+  justify-content: center;
+  padding: 60px 15px;
+  width: 100%;
+}
+
+.profile-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* ===== Profile Box & Upload Box ===== */
+.profile-box,
+.upload-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  border-radius: 16px;
+  padding: 25px;
+  flex: 1 1 420px;
+  max-width: 500px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.profile-box:hover,
+.upload-box:hover {
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+  transform: scale(1.01);
+}
+
+/* ===== Avatar Section ===== */
+.avatar-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid #00e0ff;
+  object-fit: cover;
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
+}
+
+.btn-edit-avatar {
+  font-size: 0.8rem;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #00d4ff, #00bfff);
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-edit-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+/* ===== Text Styling ===== */
+.text-email {
+  color: #00e0ff;
+  font-size: 0.95rem;
+}
+
+.text-glow,
+.glow-text {
+  color: #00e0ff;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+}
+
+.form-label {
+  color: #00e0ff;
+  font-weight: 500;
+}
+
+/* ===== Form Controls ===== */
+.form-control,
+textarea {
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  color: #fff;
+}
+
+.form-control:focus,
+textarea:focus {
+  border-color: #00e0ff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+  background: linear-gradient(135deg, #00e0ff, #00ff88);
+  border: none;
+  color: #000;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff4c4c, #ff7878);
+  border: none;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  box-shadow: 0 0 15px rgba(255, 80, 80, 0.5);
+}
+
+/* ===== Uploaded Files List ===== */
+.list-group-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  color: #ddd;
+  font-size: 0.9rem;
+}
+
+.list-group-item:hover {
+  background: rgba(0, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* ===== Scrollable Upload List ===== */
+.list-group {
+  max-height: 250px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #00e0ff rgba(255, 255, 255, 0.05);
+}
+
+/* Custom Scrollbar (for Chrome) */
+.list-group::-webkit-scrollbar {
+  width: 6px;
+}
+
+.list-group::-webkit-scrollbar-thumb {
+  background-color: #00e0ff;
+  border-radius: 10px;
+}
+
+.list-group::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ===== MOBILE RESPONSIVE FIXES ===== */
+@media (max-width: 768px) {
+  .profile-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .profile-box,
+  .upload-box {
+    width: 95%;
+    max-width: 400px;
+    padding: 20px;
+  }
+
+  .avatar-img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .btn-edit-avatar {
+    font-size: 0.75rem;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    width: 100%;
+  }
+
+  .form-control,
+  textarea {
+    font-size: 0.9rem;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Small Devices */
+@media (max-width: 420px) {
+
+  .profile-box,
+  .upload-box {
+    max-width: 340px;
+    padding: 18px;
+  }
+
+  .text-email {
+    font-size: 0.85rem;
+  }
+
+  .form-label,
+  .btn {
+    font-size: 0.85rem;
+  }
+}

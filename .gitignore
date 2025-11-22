@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.sqlite
+*.sqlite3
+health_portal.db
+app_backup.py
+.DS_Store
+.vscode/
+.idea/
+venv/
+env/
+.uv/
+static/prescriptions/*
+!static/prescriptions/.gitkeep

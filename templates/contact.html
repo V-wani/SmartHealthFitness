@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Contact - Smart Health Portal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1 class="glow-text" data-aos="fade-down">Contact Us</h1>
+        <p class="lead" data-aos="fade-up">We'd love to hear from you</p>
+    </div>
+</section>
+
+<section class="contact-section py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-4" data-aos="fade-right">
+                <div class="contact-card">
+                    <h3 class="glow-text mb-4">Get In Touch</h3>
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label for="contactName" class="form-label"><i class="fas fa-user"></i> Name</label>
+                            <input type="text" class="form-control" id="contactName" required placeholder="Your name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactEmail" class="form-label"><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" class="form-control" id="contactEmail" required
+                                placeholder="your.email@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactMessage" class="form-label"><i class="fas fa-comment"></i>
+                                Message</label>
+                            <textarea class="form-control" id="contactMessage" rows="5" required
+                                placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-glow">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                    <div id="contactSuccess" class="alert alert-success mt-3" style="display:none;">
+                        <i class="fas fa-check-circle"></i> Message sent successfully! We'll get back to you soon.
+                    </div>
+                    <div id="contactError" class="alert alert-danger mt-3" style="display:none;">
+                        <i class="fas fa-exclamation-circle"></i> Failed to send message. Please try again.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="contact-card">
+                    <h3 class="glow-text mb-4">Contact Information</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h5>Address</h5>
+                                <p>Zeal College of Engineering & Research<br>Pune, Maharashtra, India</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h5>Email</h5>
+                                <p>vwani000@gmail.com.com<br>support@smarthealthportal.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h5>Phone</h5>
+                                <p>+91 7796080794<br>+91 0987654321</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h5>Working Hours</h5>
+                                <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-section mt-4">
+                        <h5 class="glow-text mb-3">Follow Us</h5>
+                        <div class="social-links-large">
+                            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.linkedin.com/in/vaibhavwani17?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                                class="social-link" target="_blank">
+                                <i class="fab fa-linkedin"></i>
+                            </a> <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('contactForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById('contactName').value;
+        const email = document.getElementById('contactEmail').value;
+        const message = document.getElementById('contactMessage').value;
+
+        const successDiv = document.getElementById('contactSuccess');
+        const errorDiv = document.getElementById('contactError');
+
+        successDiv.style.display = 'none';
+        errorDiv.style.display = 'none';
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    message: message
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.status === 'success') {
+                successDiv.style.display = 'block';
+                document.getElementById('contactForm').reset();
+                setTimeout(() => {
+                    successDiv.style.display = 'none';
+                }, 5000);
+            } else {
+                errorDiv.style.display = 'block';
+            }
+        } catch (error) {
+            errorDiv.style.display = 'block';
+            console.error('Error:', error);
+        }
+    });
+</script>
+{% endblock %}

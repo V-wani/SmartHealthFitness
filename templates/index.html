@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Smart Health Portal{% endblock %}
+
+{% block content %}
+<!-- image stay hero section -->
+<!-- HERO SECTION (STATIC IMAGE + CHANGING TEXT) -->
+<section class="hero-banner" style="background-image: url('/static/images/hero1.jpg');">
+    <div class="hero-content mt-1 mb-5">
+        <div class="hero-text active">
+            <h1>Yoga for Mind & Body</h1>
+            <p>Discover guided yoga exercises for physical and mental balance.</p>
+            <div class="hero-buttons">
+                <a href="/yoga" class="btn btn-primary">Start Yoga</a>
+            </div>
+        </div>
+
+        <div class="hero-text">
+            <h1>Stay Fit with Smart Workouts</h1>
+            <p>Explore gym exercises designed to boost your strength and endurance.</p>
+            <div class="hero-buttons">
+                <a href="/gym" class="btn btn-primary">Explore Gym</a>
+            </div>
+        </div>
+
+        <div class="hero-text">
+            <h1>AI Diet Recommendation</h1>
+            <p>Get your personalized diet plan powered by AI and stay healthy every day.</p>
+            <div class="hero-buttons">
+                <a href="/diet-bot" class="btn btn-primary">Try Diet Bot</a>
+            </div>
+        </div>
+
+        <div class="hero-text">
+            <h1>Track Your Health Records</h1>
+            <p>Manage prescriptions, reports, and appointments securely in one place.</p>
+            <div class="hero-buttons">
+                <a href="/dashboard" class="btn btn-primary">View Dashboard</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="features-section py-5">
+    <div class="container">
+        <h2 class="text-center mb-5 glow-text" data-aos="fade-up">Our Features</h2>
+        <div class="row g-4">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h4>Health Awareness</h4>
+                    <p>Stay updated with the latest health news, tips, and awareness articles from trusted sources.</p>
+                    <a href="/awareness" class="btn btn-sm btn-outline-primary">Learn More</a>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h4>Yoga Guide</h4>
+                    <p>Explore various yoga postures with detailed descriptions, benefits, and video tutorials.</p>
+                    <a href="/yoga" class="btn btn-sm btn-outline-primary">Start Yoga</a>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h4>Gym Workouts</h4>
+                    <p>Discover effective gym exercises with proper techniques and muscle group targeting.</p>
+                    <a href="/gym" class="btn btn-sm btn-outline-primary">View Exercises</a>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h4>Health Calculators</h4>
+                    <p>Calculate your BMI, BMR, calorie needs, and body fat percentage instantly.</p>
+                    <a href="/calculators" class="btn btn-sm btn-outline-primary">Calculate Now</a>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                <div class="feature-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4>AI Diet Bot</h4>
+                    <p>Get personalized diet recommendations based on your goals and body metrics.</p>
+                    <a href="/diet-bot" class="btn btn-sm btn-outline-primary">Get Diet Plan</a>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+                <div class="feature-card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h4>Expert Guidance</h4>
+                    <p>Access professional health tips and guidance for your wellness journey.</p>
+                    <a href="/about" class="btn btn-sm btn-outline-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section py-5">
+    <div class="container text-center" data-aos="zoom-in">
+        <h2 class="glow-text mb-4">Ready to Start Your Health Journey?</h2>
+        <p class="lead mb-4">Join thousands of users who trust Smart Health Portal for their wellness needs.</p>
+        <a href="/contact" class="btn btn-primary btn-glow btn-lg">Get in Touch</a>
+    </div>
+</section>
+
+<!-- new added js for HERO SLIDER -->
+<script>
+  const heroTexts = document.querySelectorAll('.hero-text');
+  let current = 0;
+
+  function showNextText() {
+    heroTexts[current].classList.remove('active');
+    current = (current + 1) % heroTexts.length;
+    heroTexts[current].classList.add('active');
+  }
+
+  // Initialize
+  heroTexts[current].classList.add('active');
+
+  // Change text every 2.5 seconds
+  setInterval(showNextText, 2500);
+</script>
+
+
+{% endblock %}
